@@ -4,6 +4,30 @@
 
 An Astro project gallery with orbiting cards, animated centre previews and native project dialogs. The same cards automatically become a carousel when there are fewer projects or less space. Extracted from the DG Labs gallery by **Daniel Garcia**, with entirely fictional examples and an MIT licence.
 
+<!-- PROJECT COVER: insert the final image here, before the component screenshots. -->
+
+## Component screenshots
+
+**Complete orbital gallery**
+
+![Ten fictional projects arranged in an orbit around the central introduction.](docs/images/galeria-orbital-completa-pt.png)
+
+**Project highlighted in the orbit**
+
+![An enlarged project card in the centre of the orbital gallery.](docs/images/galeria-orbital-projeto-em-destaque-pt.png)
+
+**Carousel with more than twelve projects**
+
+![Carousel with a central project and controls for browsing thirteen projects.](docs/images/carrossel-mais-de-doze-projetos-pt.png)
+
+**Carousel with one project**
+
+![Carousel showing one project with disabled navigation controls.](docs/images/carrossel-projeto-unico-pt.png)
+
+**Project details**
+
+![Details dialog for the fictional Lumina Tasks project, with images, description and link.](docs/images/detalhes-projeto-lumina-tasks-pt.png)
+
 ## Quick start
 
 Requires Node.js **22.12 or later** and npm.

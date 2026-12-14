@@ -4,6 +4,30 @@
 
 Uma galeria de projetos Astro com cartões em órbita, aproximação animada ao centro e detalhes num `dialog` nativo. Com poucos projetos ou pouco espaço, os mesmos cartões passam automaticamente para carrossel. Extraída da galeria de DG Labs, por **Daniel Garcia**, com exemplos inteiramente fictícios e licença MIT.
 
+<!-- CAPA DO PROJETO: inserir aqui a imagem final, antes das capturas do componente. -->
+
+## Capturas do componente
+
+**Galeria orbital completa**
+
+![Dez projetos fictícios dispostos em órbita à volta da apresentação central.](docs/images/galeria-orbital-completa-pt.png)
+
+**Projeto em destaque na órbita**
+
+![Um cartão de projeto ampliado no centro da galeria orbital.](docs/images/galeria-orbital-projeto-em-destaque-pt.png)
+
+**Carrossel com mais de doze projetos**
+
+![Carrossel com o projeto central e botões para percorrer treze projetos.](docs/images/carrossel-mais-de-doze-projetos-pt.png)
+
+**Carrossel com um projeto**
+
+![Carrossel com um único projeto e controlos de navegação desativados.](docs/images/carrossel-projeto-unico-pt.png)
+
+**Detalhes do projeto**
+
+![Janela de detalhes do projeto fictício Lumina Tasks, com imagens, descrição e ligação.](docs/images/detalhes-projeto-lumina-tasks-pt.png)
+
 ## Começar
 
 Requisitos: Node.js **22.12 ou superior** e npm.
