@@ -1,10 +1,10 @@
 # Orbital Gallery Template
 
+![Orbital Gallery Template cover showing the orbital gallery, carousel and project details dialog.](docs/images/orbital-gallery-template-cover.png)
+
 [Documentação em português](README.md)
 
 An Astro project gallery with orbiting cards, animated centre previews and native project dialogs. The same cards automatically become a carousel when there are fewer projects or less space. Extracted from the DG Labs gallery by **Daniel Garcia**, with entirely fictional examples and an MIT licence.
-
-<!-- PROJECT COVER: insert the final image here, before the component screenshots. -->
 
 ## Component screenshots
 

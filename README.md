@@ -1,10 +1,10 @@
 # Orbital Gallery Template
 
+![Capa do Orbital Gallery Template com a galeria orbital, o carrossel e a janela de detalhes de um projeto.](docs/images/orbital-gallery-template-cover.png)
+
 [English documentation](README.en.md)
 
 Uma galeria de projetos Astro com cartões em órbita, aproximação animada ao centro e detalhes num `dialog` nativo. Com poucos projetos ou pouco espaço, os mesmos cartões passam automaticamente para carrossel. Extraída da galeria de DG Labs, por **Daniel Garcia**, com exemplos inteiramente fictícios e licença MIT.
-
-<!-- CAPA DO PROJETO: inserir aqui a imagem final, antes das capturas do componente. -->
 
 ## Capturas do componente
 
