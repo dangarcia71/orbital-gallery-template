@@ -6,28 +6,6 @@
 
 An Astro project gallery with orbiting cards, animated centre previews and native project dialogs. The same cards automatically become a carousel when there are fewer projects or less space. Extracted from the DG Labs gallery by **Daniel Garcia**, with entirely fictional examples and an MIT licence.
 
-## Component screenshots
-
-**Complete orbital gallery**
-
-![Ten fictional projects arranged in an orbit around the central introduction.](docs/images/galeria-orbital-completa-pt.png)
-
-**Project highlighted in the orbit**
-
-![An enlarged project card in the centre of the orbital gallery.](docs/images/galeria-orbital-projeto-em-destaque-pt.png)
-
-**Carousel with more than twelve projects**
-
-![Carousel with a central project and controls for browsing thirteen projects.](docs/images/carrossel-mais-de-doze-projetos-pt.png)
-
-**Carousel with one project**
-
-![Carousel showing one project with disabled navigation controls.](docs/images/carrossel-projeto-unico-pt.png)
-
-**Project details**
-
-![Details dialog for the fictional Lumina Tasks project, with images, description and link.](docs/images/detalhes-projeto-lumina-tasks-pt.png)
-
 ## Quick start
 
 Requires Node.js **22.12 or later** and npm.
@@ -53,6 +31,10 @@ Alternatively, choose **Use this template → Create a new repository** on GitHu
 - Light/dark themes, reduced motion, PT-PT and en-GB.
 - Working project pages and readable project links when JavaScript is unavailable.
 - Examples with the full collection, few projects, one project, an empty gallery, more than twelve projects and two independent instances.
+
+In the complete gallery, ten cards follow the orbit and leave the centre open for the introduction.
+
+![Ten fictional projects arranged in an orbit around the central introduction.](docs/images/galeria-orbital-completa-pt.png)
 
 There is no React, animation library, remote service, backend, external font or account to configure. Astro and its development tools are npm dependencies; browser interactions use native APIs.
 
@@ -87,6 +69,10 @@ There is no React, animation library, remote service, backend, external font or 
 
 Add/remove objects in `projects`; no component edits or hand-written project routes are needed. Empty galleries, empty tag lists and `gallery: []` are supported. All included projects and SVG interfaces are fictional, not claims about real products or client work.
 
+Opening a card shows its secondary images, description, topics and link in the native `dialog`.
+
+![Details dialog for the fictional Lumina Tasks project, with images, description and link.](docs/images/detalhes-projeto-lumina-tasks-pt.png)
+
 ## Integrate into Astro
 
 See [the integration guide](docs/INTEGRATION.md) for the complete file list and link adaptation.
@@ -109,6 +95,18 @@ import { getProjects } from '../data/projects';
 ## Layout rules
 
 The orbit needs **6–12 distinct projects**, **1120 px of usable gallery width**, and browser support for the motion path. All other cases use the carousel, including category filters with fewer than six projects. Cards are never duplicated to fill a circle.
+
+Hovering over or focusing a card brings that project closer to the centre for a preview.
+
+![An enlarged project card in the centre of the orbital gallery.](docs/images/galeria-orbital-projeto-em-destaque-pt.png)
+
+With more than twelve projects, the carousel shows one central project at a time with navigation controls.
+
+![Carousel with a central project and controls for browsing thirteen projects.](docs/images/carrossel-mais-de-doze-projetos-pt.png)
+
+With only one project, the same layout remains without suggesting that other cards are available.
+
+![Carousel showing one project with disabled navigation controls.](docs/images/carrossel-projeto-unico-pt.png)
 
 Reduced motion removes continuous rotation, floating and non-essential travel animations. Mobile uses the carousel with touch, button and keyboard controls. Keep the 1120 px threshold in `src/lib/layout.ts` aligned with the CSS container query if you modify the geometry.
 
