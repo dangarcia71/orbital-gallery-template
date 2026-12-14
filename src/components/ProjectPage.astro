@@ -1,0 +1,19 @@
+---
+import type { Language, GalleryProject } from '../types';
+import DemoLayout from '../layouts/DemoLayout.astro';
+import { galleryConfig, projectHref } from '../data/projects';
+import { withBase } from '../lib/urls';
+interface Props { language: Language; project: GalleryProject }
+const { language, project } = Astro.props;
+const en = language === 'en';
+---
+<DemoLayout {language} title={project.title} description={project.description} translationHref={projectHref(project.slug, en ? 'pt' : 'en')}>
+  <article class="project-page"><a class="back-link" href={withBase(en ? '/en/' : '/')}>← {en ? 'Back to the gallery' : 'Voltar à galeria'}</a><p class="demo-eyebrow">{galleryConfig.categories[project.category]?.[language] ?? project.category}</p><h1>{project.title}</h1><p class="project-lead">{project.description}</p><p class="fiction-note">{project.imageNote}</p>
+    <ul class="project-pills" aria-label={en ? 'Topics' : 'Temas'}>{project.tags.map(tag => <li>{tag}</li>)}</ul>
+    <figure><img src={withBase(project.cover.src)} alt={project.cover.alt} width={project.cover.width} height={project.cover.height} /><figcaption>{project.cover.alt}</figcaption></figure>
+    <section><h2>{en ? 'About this example' : 'Sobre este exemplo'}</h2>{project.details.map(paragraph => <p>{paragraph}</p>)}</section>
+    <section><h2>{en ? 'Project information' : 'Informação do projeto'}</h2><dl><div><dt>{en ? 'Status' : 'Estado'}</dt><dd>{galleryConfig.statuses[project.status]?.[language] ?? project.status}</dd></div><div><dt>{en ? 'Technologies' : 'Tecnologias'}</dt><dd>{project.stack.join(' · ')}</dd></div></dl></section>
+    <section><h2>{en ? 'More views' : 'Outras vistas'}</h2>{project.gallery.map(image => <figure><img src={withBase(image.src)} alt={image.alt} width={image.width} height={image.height} loading="lazy" /><figcaption>{image.alt}</figcaption></figure>)}</section>
+    <a class="back-link" href={withBase(en ? '/en/' : '/')}>← {en ? 'Explore another project' : 'Explorar outro projeto'}</a>
+  </article>
+</DemoLayout>

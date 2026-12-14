@@ -1,0 +1,91 @@
+---
+import { withBase } from '../lib/urls';
+import type { GalleryProject, Language } from '../types';
+import { galleryConfig, projectHref } from '../data/projects';
+import Icon from './Icon.astro';
+import '../styles/orbital-gallery.css';
+
+interface Props { language?: Language; projects: GalleryProject[]; id?: string; orbitPeriod?: number }
+const { language = 'pt', projects, id = 'work-gallery', orbitPeriod = 64 } = Astro.props;
+const en = language === 'en';
+// One cover per project; secondary images belong only to the opened details.
+const cards = projects.map(project => ({ project, image: project.cover }));
+const filters = [
+  ['all', en ? 'All projects' : 'Todos'],
+  ...Object.entries(galleryConfig.categories).map(([key, labels]) => [key, labels[language]]).filter(([key]) => projects.some(project => project.category === key)),
+];
+---
+<div class="og-scope og-gallery" data-orbital-gallery data-language={language} style={`--og-count:${Math.max(1, cards.length)};--gallery-orbit-period:${orbitPeriod}s`}>
+  <div class="og-toolbar">
+    <p class="og-count" data-og-count role="status" aria-live="polite">{en ? `${projects.length} ${projects.length === 1 ? 'project' : 'projects'}` : `${projects.length} ${projects.length === 1 ? 'projeto' : 'projetos'}`}</p>
+    <div class="og-filters" role="group" aria-label={en ? 'Filter projects' : 'Filtrar projetos'}>
+      {filters.map(([key, label]) => <button type="button" data-og-filter={key} aria-pressed={key === 'all'}>{label}</button>)}
+    </div>
+    <button class="og-motion" type="button" data-og-motion aria-pressed="false">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path data-og-pause-icon d="M8 5v14M16 5v14" /><path data-og-play-icon d="m8 5 11 7-11 7Z" style="display:none" /></svg>
+      <span data-og-motion-label>{en ? 'Pause motion' : 'Pausar movimento'}</span>
+    </button>
+  </div>
+
+  <div class="og-stage" data-og-stage>
+    <button class="og-side-control og-side-previous" type="button" data-og-step="-1" aria-label={en ? 'Previous project' : 'Projeto anterior'} aria-controls={`${id}-items`}><Icon name="arrow" size={20} /></button>
+    <button class="og-side-control og-side-next" type="button" data-og-step="1" aria-label={en ? 'Next project' : 'Projeto seguinte'} aria-controls={`${id}-items`}><Icon name="arrow" size={20} /></button>
+    <div class="og-orbit-guide" aria-hidden="true"><span></span><span></span></div>
+    <div class="og-hub" aria-hidden="true">
+      <span class="og-hub-kicker">{galleryConfig.hub.kicker[language]}</span>
+      <p>{galleryConfig.hub.title[language]}<br /><em>{galleryConfig.hub.accent[language]}</em></p>
+      <span class="og-hub-caption">{galleryConfig.hub.caption[language]}</span>
+      <span class="og-hub-mark">+</span>
+    </div>
+
+    <ul class="og-items" id={`${id}-items`} aria-label={en ? 'Projects' : 'Projetos'}>
+      {cards.map(({ project, image }, slot) => <li class="og-item" data-og-item data-category={project.category} data-project={project.slug} data-project-title={project.title} style={`--og-slot:${slot};--og-float-duration:${4.5 + slot % 4 * .65}s;--og-float-delay:${-slot * .8}s`}>
+        <article class="og-card">
+          <button class="og-trigger" type="button" data-og-trigger data-summary={project.description} aria-label={`${en ? 'Explore' : 'Explorar'} ${project.title}`} aria-haspopup="dialog" aria-controls={`${id}-${project.slug}`}>
+            <span class="og-card-face" data-og-face>
+              <span class="og-window-bar" aria-hidden="true"><i></i><i></i><i></i><span>{project.title.toLowerCase()}</span></span>
+              <img src={withBase(image.src)} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />
+              <span class="og-card-caption"><span class="og-card-tags" aria-label="Tags">{project.tags.map(tag => <span data-project-tag>{tag}</span>)}</span></span>
+            </span>
+          </button>
+        </article>
+      </li>)}
+    </ul>
+
+    <div class="og-preview" data-og-preview hidden>
+      <button class="og-preview-pin" type="button" data-og-pin tabindex="-1">
+        <span class="og-preview-art" data-og-preview-art aria-hidden="true"></span>
+        <span class="og-preview-copy"><span data-og-preview-summary></span></span>
+      </button>
+    </div>
+  </div>
+  <p data-og-empty hidden={projects.length > 0}>{en ? 'No projects in this category.' : 'Sem projetos nesta categoria.'}</p>
+
+  <div class="og-bottom">
+    <p class="og-instruction"><span class="og-desktop-instruction">{en ? 'Hover or focus to bring a project closer. Click to explore.' : 'Passa o rato ou usa o teclado para aproximar. Clica para explorar.'}</span><span class="og-mobile-instruction">{en ? 'Use the arrows or swipe. Open the centre project to explore.' : 'Usa as setas ou desliza. Abre o projeto central para explorar.'}</span></p>
+    <div class="og-carousel-controls" role="group" aria-label={en ? 'Browse projects' : 'Percorrer projetos'}>
+      <button type="button" data-og-previous data-og-step="-1" aria-label={en ? 'Previous project' : 'Projeto anterior'} aria-controls={`${id}-items`}><Icon name="arrow" size={18} /></button>
+      <span class="og-carousel-position" data-og-position role="status" aria-live="polite" aria-atomic="true"></span>
+      <button type="button" data-og-next data-og-step="1" aria-label={en ? 'Next project' : 'Projeto seguinte'} aria-controls={`${id}-items`}><Icon name="arrow" size={18} /></button>
+    </div>
+  </div>
+
+  {projects.map(project => {
+    const images = [project.cover, ...project.gallery];
+    return <dialog class="og-dialog" id={`${id}-${project.slug}`} data-og-dialog aria-labelledby={`${id}-title-${project.slug}`}>
+    <div class="og-dialog-heading"><span class="og-dialog-eyebrow">{galleryConfig.categories[project.category]?.[language] ?? project.category}</span><button type="button" class="og-close" data-og-close aria-label={en ? 'Close project' : 'Fechar projeto'} autofocus><Icon name="close" /></button></div>
+    <div class="og-dialog-images">{images.map((image, index) => <figure data-og-slide={index} hidden={index !== 0}><img src={withBase(image.src)} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" /><figcaption>{image.alt}</figcaption></figure>)}</div>
+    <div class="og-thumbnails" role="group" aria-label={en ? 'Choose a project image' : 'Escolher imagem do projeto'}>{images.map((image, index) => <button type="button" data-og-thumbnail={index} aria-label={`${en ? 'Image' : 'Imagem'} ${index + 1} — ${project.title}`} aria-pressed={index === 0}><img src={withBase(image.src)} alt="" width={image.width} height={image.height} loading="lazy" decoding="async" /></button>)}</div>
+    <div class="og-dialog-copy"><p class="og-development"><span></span>{galleryConfig.statuses[project.status]?.[language] ?? project.status}</p><p class="og-image-note">{project.imageNote}</p><h2 id={`${id}-title-${project.slug}`}>{project.title}</h2><ul class="og-tags" aria-label="Tags">{project.tags.map(tag => <li data-project-tag>{tag}</li>)}</ul><p>{project.description}</p><div class="og-dialog-details">{project.details.map(paragraph => <p>{paragraph}</p>)}</div><ul class="og-tags" aria-label={en ? 'Technologies' : 'Tecnologias'}>{project.stack.map(tag => <li>{tag}</li>)}</ul><a class="og-button" href={projectHref(project.slug, language)}>{en ? 'Read the project details' : 'Conhecer o projeto'}<Icon name="arrow" size={18} /></a></div>
+  </dialog>;
+  })}
+  <noscript>
+    <div class="og-noscript"><p>{en ? 'JavaScript is disabled. Read the complete project pages:' : 'O JavaScript está desativado. Consulta as páginas completas dos projetos:'}</p>
+    <ul>{projects.map(project => <li><a href={projectHref(project.slug, language)}>{project.title}</a></li>)}</ul></div>
+  </noscript>
+</div>
+
+<script>
+  import { setupOrbitalGallery } from '../scripts/orbital-gallery';
+  document.querySelectorAll<HTMLElement>('[data-orbital-gallery]').forEach(setupOrbitalGallery);
+</script>

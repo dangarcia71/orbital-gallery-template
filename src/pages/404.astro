@@ -1,0 +1,5 @@
+---
+import DemoLayout from '../layouts/DemoLayout.astro';
+import { withBase } from '../lib/urls';
+---
+<DemoLayout language="en" title="Page not found" translationHref={withBase('/')}><section class="demo-intro"><p class="demo-eyebrow">404</p><h1>Outside this orbit.</h1><p><a href={withBase('/')}>Return to the gallery / Voltar à galeria →</a></p></section></DemoLayout>

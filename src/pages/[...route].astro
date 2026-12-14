@@ -1,0 +1,21 @@
+---
+import GalleryDemo from '../components/GalleryDemo.astro';
+import ProjectPage from '../components/ProjectPage.astro';
+import type { Language, GalleryProject } from '../types';
+import { scenarios, scenarioProjects, type Scenario } from '../data/scenarios';
+export function getStaticPaths() {
+  const paths = [];
+  for (const language of ['pt', 'en'] as Language[]) {
+    for (const [scenario, value] of Object.entries(scenarios)) {
+      paths.push({ params: { route: value.path[language].replace(/^\/|\/$/g, '') || undefined }, props: { language, scenario } });
+    }
+    for (const project of scenarioProjects('many', language)) {
+      paths.push({ params: { route: `${language === 'en' ? 'en/projects' : 'projetos'}/${project.slug}` }, props: { language, project } });
+    }
+  }
+  return paths;
+}
+interface Props { language: Language; scenario?: Scenario; project?: GalleryProject }
+const { language, scenario = 'all', project } = Astro.props;
+---
+{project ? <ProjectPage {language} {project} /> : <GalleryDemo {language} {scenario} />}

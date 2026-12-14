@@ -1,0 +1,20 @@
+---
+import DemoLayout from '../layouts/DemoLayout.astro';
+import OrbitalGallery from './OrbitalGallery.astro';
+import { galleryConfig } from '../data/projects';
+import { scenarios, scenarioHref, scenarioProjects, type Scenario } from '../data/scenarios';
+import type { Language } from '../types';
+interface Props { language: Language; scenario: Scenario }
+const { language, scenario } = Astro.props;
+const en = language === 'en';
+const projects = scenarioProjects(scenario, language);
+---
+<DemoLayout {language} title={galleryConfig.title[language]} translationHref={scenarioHref(scenario, en ? 'pt' : 'en')}>
+  <section class="demo-intro" aria-labelledby="gallery-heading"><p class="demo-eyebrow">{galleryConfig.eyebrow[language]}</p><h1 id="gallery-heading">{galleryConfig.title[language]}</h1><p>{galleryConfig.intro[language]}</p></section>
+  <nav class="demo-examples" aria-label={en ? 'Gallery examples' : 'Exemplos da galeria'}>{Object.entries(scenarios).map(([key, value]) => <a href={scenarioHref(key as Scenario, language)} aria-current={scenario === key ? 'page' : undefined}>{value[language]}</a>)}</nav>
+  <section class="demo-gallery-section" aria-labelledby="scenario-heading"><h2 id="scenario-heading" class="visually-hidden">{scenarios[scenario][language]}</h2>
+    <OrbitalGallery {language} {projects} id="demo-gallery" />
+  </section>
+  {scenario === 'multiple' && <section class="demo-gallery-section second-gallery" aria-labelledby="second-heading"><h2 id="second-heading">{en ? 'Another independent gallery' : 'Outra galeria independente'}</h2><p>{en ? 'Each instance has its own filters, selection and dialogs.' : 'Cada instância tem os seus filtros, seleção e detalhes.'}</p><OrbitalGallery {language} projects={projects.slice(0, 3)} id="second-gallery" /></section>}
+  <aside class="demo-guide" aria-labelledby="guide-heading"><div><p class="demo-eyebrow">{en ? 'Make it yours' : 'À tua medida'}</p><h2 id="guide-heading">{en ? 'Your projects belong here.' : 'Os teus projetos cabem aqui.'}</h2><p>{en ? 'Edit the data, replace the images, choose your colours. The same content adapts to orbit, carousel and project details.' : 'Edita os dados, troca as imagens e escolhe as cores. O mesmo conteúdo adapta-se à órbita, ao carrossel e aos detalhes.'}</p></div><ol><li><strong>{en ? 'Content' : 'Conteúdo'}</strong><code>src/data/projects.ts</code></li><li><strong>{en ? 'Images' : 'Imagens'}</strong><code>public/images/projects/</code></li><li><strong>{en ? 'Colours and fonts' : 'Cores e fontes'}</strong><code>src/styles/theme.css</code></li></ol></aside>
+</DemoLayout>

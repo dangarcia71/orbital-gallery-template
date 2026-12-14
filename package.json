@@ -1,0 +1,28 @@
+{
+  "name": "orbital-gallery-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Accessible orbital project gallery with an automatic carousel fallback. Astro starter by Daniel Garcia.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Daniel Garcia",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --experimental-strip-types --test tests/gallery.test.ts",
+    "test:site": "node scripts/validate-build.mjs"
+  },
+  "dependencies": {
+    "astro": "7.3.8"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.10",
+    "@types/node": "^22.20.8",
+    "typescript": "6.0.3"
+  }
+}

@@ -1,0 +1,40 @@
+---
+import type { Language } from '../types';
+import { withBase } from '../lib/urls';
+import '../styles/demo.css';
+interface Props { language: Language; title: string; translationHref: string; description?: string }
+const { language, title, translationHref, description = language === 'en' ? 'An interactive portfolio template with orbit, carousel and accessible project details.' : 'Um modelo de portefólio interativo com órbita, carrossel e detalhes acessíveis.' } = Astro.props;
+const en = language === 'en';
+---
+<!doctype html>
+<html lang={en ? 'en-GB' : 'pt-PT'} data-theme="light">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Orbital Gallery</title><meta name="description" content={description} />
+    <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
+    <script is:inline>try { const stored = localStorage.getItem('orbital-gallery-theme'); if (stored === 'dark' || stored === 'light') document.documentElement.dataset.theme = stored; else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch {}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">{en ? 'Skip to content' : 'Saltar para o conteúdo'}</a>
+    <header class="demo-header"><a class="demo-brand" href={withBase(en ? '/en/' : '/')}><img src={withBase('/favicon.svg')} width="32" height="32" alt="" />Orbital Gallery<span>Template</span></a>
+      <nav aria-label={en ? 'Preferences' : 'Preferências'}>
+        <a href="https://github.com/dangarcia71/orbital-gallery-template">GitHub ↗</a>
+        <a href={translationHref} lang={en ? 'pt-PT' : 'en-GB'} aria-label={en ? 'Versão portuguesa' : 'English version'}>{en ? 'PT' : 'EN'}</a>
+        <button type="button" data-theme-toggle aria-pressed="false" aria-label={en ? 'Dark theme' : 'Tema escuro'}><span aria-hidden="true">◐</span></button>
+      </nav>
+    </header>
+    <main id="content" tabindex="-1"><slot /></main>
+    <footer class="demo-footer"><p>{en ? 'Fictional projects. Real interactions.' : 'Projetos fictícios. Interações reais.'}</p><p>MIT · Daniel Garcia · <a href="https://github.com/dangarcia71/orbital-gallery-template">{en ? 'Source and documentation' : 'Código e documentação'} ↗</a></p></footer>
+    <script>
+      const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      const sync = () => button?.setAttribute('aria-pressed', String(document.documentElement.dataset.theme === 'dark'));
+      sync();
+      button?.addEventListener('click', () => {
+        const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        try { localStorage.setItem('orbital-gallery-theme', theme); } catch {}
+        sync();
+      });
+    </script>
+  </body>
+</html>
